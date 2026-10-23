@@ -18,9 +18,9 @@ We give an example of what we intend when we say "oligos reference structure":
 
 ref_1
 
-             Unmodified base                 modified base
-                |                                  |  
-ACTTTATATAATTAT(A)GATACATACTACATCATCACATCGATCGATC(m6A)ACCAGTAGCAGCAGTAGCAT
+                     Unmodified base                   modified base
+                          |                                  |
+         AACTTTATATAATTAT(A)GATACATACTACATCATCACATCGATCGATC(m6A)ACCAGTAGCAGCAGTAGCAT       
 
 As you can see, there is the unmodified (A) at position X and the modified (m6A) base at position Y.
 If you have a set of references that have all of them with the unmodified position in X and the modified position in Y,
