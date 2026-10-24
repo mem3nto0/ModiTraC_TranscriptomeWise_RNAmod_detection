@@ -71,10 +71,11 @@ and the results will be concatenated.
 --prob_cutoff: threshold value for the ModiDeC2 probability confidence on the single prediction. For m6A we suggest using 0.94, and for m1A 0.75.
 
 
-After the analysis, ModiDeC2 will generate a MOdiDeC_analysis.npz file and MOdiDeC_analysis.tsv file inside the saving folder. the .npz file contain the raw output, without
-applying the threshold value (third integer, in the --variable input), while the .tsv file is the output filtered by the threshold.
+After the analysis, ModiDeC2 will generate a MOdiDeC_analysis.npz file and MOdiDeC_analysis.tsv file inside the saving folder. the .npz file contains the raw output, without
+applying the threshold value (third integer, in the --variable input), while the .tsv file is the output filtered by the threshold. Additionally, inside the saving folder,
+a .txt file is saved. This TXT file records the RNA modification label used for the analysis.
 
 ## ModiDeC2_visualizer
 
-
+We created this GUI to explore, in a simple way, the ModiDeC2 analysis. The GUI requires 
 
