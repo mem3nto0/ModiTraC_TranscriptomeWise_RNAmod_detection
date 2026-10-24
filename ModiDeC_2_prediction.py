@@ -85,7 +85,7 @@ def main():
     model_path = model_path.rstrip('/')   # remove trailing slash
     basename = os.path.basename(model_path)
     basename = os.path.splitext(basename)[0]
-    prefix = basename.split('_')[0]
+    prefix = basename.split('_')[-1]  # get the last part after the last underscore
     labels_plot = prefix.split('-')
 
     # === per-batch saving: no large array kept in RAM during the run ===
