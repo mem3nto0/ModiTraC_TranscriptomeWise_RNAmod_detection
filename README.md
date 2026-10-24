@@ -1,5 +1,8 @@
 # ModiDeC2_TranscriptomeWise_RNAmod_detection
 
+![ModiDeC2](https://github.com/mem3nto0/ModiDeC2_TranscriptomeWise_RNAmod_detection/blob/main/Figures/Figure1.png)
+
+
 ModiDeC2 is the new version of our software, which has a new architecture that allows the AI model
 to detect RNA modifications in a transcriptome-wise manner. ModiDeC2 can be, in theory, retrained
 for any type of RNA modification because our pipeline uses oligos having modified and unmodified nucleotides
