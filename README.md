@@ -57,10 +57,20 @@ There are three other flags that can be set:
 
      --variable
      --rewrite
-     --prof_cutoff
+     --prob_cutoff
 
 In detail, they do the following:
 
 variable (default 0 200 5 400): sets of 4 integers that decide for each transcript: 1) starting index read, per transcript, to use for the analysis; 2) how many reads to use;
 3) threshold value where single-base predictions (stoichiometry values) are considered noise and are discarded. 4) how many references to analyze together in one time. This
 variable is more linked to prediction speed. All the references inside the FASTA file will be analyzed in any case.
+
+rewrite (default false): This is a variable that rewrites the ModiDeC2 output, deleting previous analyses in the saving folder. You can turn it on by setting the value to True, 
+and the results will be concatenated.
+
+prob_cutoff: threshold value for the ModiDeC2 probability confidence on the single prediction. For m6A we suggest using 0.94, and for m1A 0.75.
+
+## ModiDeC2_visualizer
+
+
+
