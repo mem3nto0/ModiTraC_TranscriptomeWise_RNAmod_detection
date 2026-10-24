@@ -15,7 +15,7 @@ This new version of the software is divided into three parts:
 
 1) ModiDeC2_prediction.py : it is a prompt command line to let analyze your pod5 + basecaled BAM file with ModiDeC2
 2) ModiDeC2_Visualizer.py : This software is a GUI that lets you screen the ModiDeC2 analysis transcript by transcript.
-3) ModiDeC2_Analyzer.py : This software is a GUI for control VS condition RNA differential modification detection at both the genome and transcriptome levels.
+3) ModiDeC2_Analyzer.py : This software is a GUI for control VS condition differential RNA modification detection at both the genome and transcriptome levels.
 
 The three codes are explained in more detail below.
 
@@ -35,7 +35,20 @@ We also suggest using the following line of code in the prompt to install C and 
 
      sudo apt install gcc -y
 
-IMPORTANT: ModiDeC2_prediction.py uses Remora, which in a Linux-based library. The other two program can run on Windows.
+IMPORTANT: ModiDeC2_prediction.py uses Remora, which is a Linux-based library. The other two programs can run on Windows.
 
 ## ModiDeC2_prediction
 
+To analyze the data using ModiDeC2, use the following command line:
+
+     python3 "path/ModiDeC_2_model" \
+     --pod5 "Pod5_folder_path" \
+     --bam_file "Bam_file_path\your_file.bam" \
+     --kmer_table "path_kmer_table\kmer_table.txt" \
+     --reference "reference_path\your_reference.fasta" \
+     --output_path "Saving_folder_path"
+
+Important: the reference can be different from the reference used to basecall the data. For example, if you basecalled your data
+with a FASTA file having ref_1 and ref_2, you can create a new FASTA file having only ref_2 and let ModiDeC2 analyze your data.
+ModiDeC2 will automatically analyze the reads aligned only to the ref_2. In this way, the user can decide to analyze a fraction
+or the entire batch depending on what he needs.
