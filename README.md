@@ -52,3 +52,15 @@ Important: the reference can be different from the reference used to basecall th
 with a FASTA file having ref_1 and ref_2, you can create a new FASTA file having only ref_2 and let ModiDeC2 analyze your data.
 ModiDeC2 will automatically analyze the reads aligned only to the ref_2. In this way, the user can decide to analyze a fraction
 or the entire batch depending on what he needs.
+
+There are three other flags that can be set:
+
+     --variable
+     --rewrite
+     --prof_cutoff
+
+In detail, they do the following:
+
+variable (default 0 200 5 400): sets of 4 integers that decide for each transcript: 1) starting index read, per transcript, to use for the analysis; 2) how many reads to use;
+3) threshold value where single-base predictions (stoichiometry values) are considered noise and are discarded. 4) how many references to analyze together in one time. This
+variable is more linked to prediction speed. All the references inside the FASTA file will be analyzed in any case.
