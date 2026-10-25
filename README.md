@@ -93,6 +93,49 @@ file, which will automatically plot the ModiDeC2 prediction on the sequence.
 
 ## ModiDeC2_analyzer
 
+ModiDeC2 analyzer was created to analyze control VS condition situation to screen statistical relevant modified positions
+over a large set di sites detected. This software uses the output from ModiDeC2 (the TSV File, similar to a .bed file) and
+analyze your data in both genome and transcriptome positions. To run the full pipeline, both 
 
+![ModiDeC2](https://github.com/mem3nto0/ModiDeC2_TranscriptomeWise_RNAmod_detection/blob/main/Figures/Figure3.png)
 
+To run the full pipeline, both genome and transcriptome alignment are necessary. Because ModiDeC2 output is only transcriptome analysis,
+we create a convertion tool that project ModiDeC2 analysis on genome coordinate. You can do it running the initial four point from the main
+ModiDeC2 window. to run it, you need a .bd file. You can generate it form a GTF file using a general convertion code (our is in the GTF_to_db_conversion).
 
+One important things, The folder that you want to convert has to contain all the control and condition .tsv file.
+
+After clicking the button "Transcript to genome conversion", the software start to convert all the .tsv file inside your folder and generates a new folder
+called "ModiDeC_genome_conversion" inside the saving folder.
+
+IMPORTANT: if you already craeted your conversion folder, you don't have to run the conversion button again.
+
+After it, we can start our statistical analysis usind ModiDeC2 analyzer. we need two files here:
+
+1) a GTF file for genome identification of the RNA modification sites.
+2) a control_vs_condition.tsv file. This files has to contain a list of all the files names inside your "ModiDeC_genome_conversion" folder in the first column.
+The second column has to contain or 0 or 1 values, where 0 is for control, and 1 for condition. See example inside the "ModiDeC_analyzer_tutorial_data" folder.
+
+Having these two files, you can select your statistical analysis within three choices (ttest, fisher, logistic) and if you want to analyze the p-value or
+the p-value adjusted. click start preprocessing and the software start the analysis. 
+After the analysis is finished, the results are automatically stored in the saving folder. you will find the three new files:
+
+1) gene_analysis.tsv : gene modified site list. it contain three column: chrm, gene_name, count. Count indicate how many modified site a single gene has.
+2) modification_analysis_all_genes_raw.tsv: raw stastitical analysis on all the genes. it contain significant and non significant positions.
+3) modification_analysis_all_genes_significant.tsv: stasticial analysis on all the genes. this list contains only the filtered significant positions.
+
+you can start explore the results
+by clicking the button explore results.
+
+This button will open the genome analysis visualization window, which shows the chromosome and and overview of the chromose hypo and hyper total ammount of
+methylated sites. 
+
+Clicking one of the chromose, a new window will open and the distance volcano plot, with all the relevant positions, will be visualized with an interactive window.
+you can also select the top 10 most modified genes linked to the analysis by clicking the button "plot the top N genes". 
+
+After it, you can also track back the transcripts linked to these genes by clicking "Track back to relevant transcript". The software will start to collect the transcript that are linked to the relevant top N genes and a new window will open (transcript analysis window).
+A new statistical analysis is always done now on the transcript level.
+
+The transcript analysis window allows now to see the the statistical analysis on each indivial transcript that was tracked back. The analysis can be saved
+transcrit by transcript (button: Save transcript data), or in total (button: Save all transcripts). By clicking one of the button, a new folder is created
+inside the saving folder with the chromosome name. The transcript analysis is saved inside this folder.
