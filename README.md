@@ -139,3 +139,9 @@ A new statistical analysis is always done now on the transcript level.
 The transcript analysis window allows now to see the the statistical analysis on each indivial transcript that was tracked back. The analysis can be saved
 transcrit by transcript (button: Save transcript data), or in total (button: Save all transcripts). By clicking one of the button, a new folder is created
 inside the saving folder with the chromosome name. The transcript analysis is saved inside this folder.
+
+SUGGESTION: we created a fake tutorial dataset to let the user get confident with the software (see ModiDeC2_analyzer_tutorial_data).
+
+## Collaboration
+
+This work is a collaboration partnership with the group of Prof. Dr. Susanne Gerber, Uni Medical Center, Mainz. https://csg.uni-mainz.de/group-member/susanne-gerber/
