@@ -244,7 +244,7 @@ def _dump_volcano_points() -> None:
             frames.append(out)
         if frames:
             allpts = pd.concat(frames, ignore_index=True)
-            path = os.path.join(out_dir, f"volcano_points_ALL_{PVAL_MODE}.tsv")
+            path = os.path.join(out_dir, f"modification_analysis_all_genes_raw_{PVAL_MODE}.tsv")
             allpts.to_csv(path, sep="\t", index=False)
             counts = allpts["group"].value_counts().to_dict()
             print(f"[TEMP] volcano points -> {path}  ({len(allpts)} rows, {counts})")
@@ -1688,7 +1688,7 @@ class LauncherWindow(QMainWindow):
                         frames.append(df)
                 if frames:
                     combined = pd.concat(frames, ignore_index=True)
-                    save_path = os.path.join(self._save_folder, "modification_analysis_all_genes.tsv")
+                    save_path = os.path.join(self._save_folder, "modification_analysis_all_genes_significant.tsv")
                     combined.to_csv(save_path, sep="\t", index=False)
                     print(f"✓ significant positions (BED) saved to {save_path}")
             # Save combined gene_data as single TSV in save_folder
