@@ -138,6 +138,11 @@ for name_folder in main_folder_list:
                             positions, #position to track, but from zero indexing
                             positions_status) # check status if the position is modified or not             
 
+            #this creates several folder and save inside the data
+            Directory = Current_header + name_folder + "_set_modified"
+            Final_path = os.path.join(save_path, Directory) 
+            os.makedirs(Final_path, exist_ok=True)
+
         else:
 
             Variables = ("mod_mapping", #.text()
@@ -151,7 +156,7 @@ for name_folder in main_folder_list:
                             positions_status) # check status if the position is modified or not              
 
             #this creates several folder and save inside the data
-            Directory = Current_header + "_set1_unmod"
+            Directory = Current_header + name_folder + "_set_unmodified"
             Final_path = os.path.join(save_path, Directory) 
             os.makedirs(Final_path, exist_ok=True)
 
@@ -166,3 +171,4 @@ for name_folder in main_folder_list:
                                                 betta_table, 
                                                 i,
                                                 betta_table_used)
+
