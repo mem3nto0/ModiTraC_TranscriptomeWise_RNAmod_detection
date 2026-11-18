@@ -44,7 +44,7 @@ class ModiDeCAnalyzer:
         self.distance_threshold = 2.0
         # floor for a zero control baseline (mod_frequency lives in [0, 1]),
         # so 0 -> something yields a very high distance instead of dividing by zero
-        self.min_frequency = 0.03
+        self.min_frequency = 0.01
 
     # ==============================
     # Convert the transcrit analysis to genome analysis
@@ -227,9 +227,6 @@ class ModiDeCAnalyzer:
             cond_freq_mat = np.array([[t[0] for t in row] for row in df_chr_cond.to_numpy()], dtype=float)
             cond_cov_mat = np.array([[t[1] for t in row] for row in df_chr_cond.to_numpy()], dtype=float)
 
-            # Replace zero frequencies with a small value to count noise and treshold
-            ctrl_freq_mat = np.where(ctrl_freq_mat == 0, self.min_frequency, ctrl_freq_mat)
-            cond_freq_mat = np.where(cond_freq_mat == 0, self.min_frequency, cond_freq_mat)
 
             # === calculate additional meta-data for statistical analysis ===
 
@@ -238,7 +235,8 @@ class ModiDeCAnalyzer:
             delta     = (cond_mean - ctrl_mean) * 100           # matches your original *100 in delta_freq
             
             # meaningful frequency so the position keeps a very high distance.
-            distance = (cond_mean - ctrl_mean) / (1.25* abs_error * ctrl_mean) # 1.25 is used to convert MAPE to standard deviation, assuming a normal distribution of errors.
+            ctrl_mean_safe = np.where(ctrl_mean == 0, self.min_frequency, ctrl_mean)
+            distance = (cond_mean - ctrl_mean) / (1.25* abs_error * ctrl_mean_safe) # 1.25 is used to convert MAPE to standard deviation, assuming a normal distribution of errors.
 
             pseudocount = 1e-6
             log2fc    = np.log2((cond_mean + pseudocount) / (ctrl_mean + pseudocount))
@@ -587,9 +585,6 @@ class ModiDeCAnalyzer:
         ctrl_cov_merged = pd.concat(ctrl_cov_frames, axis=1)
         cond_cov_merged = pd.concat(cond_cov_frames, axis=1)
 
-        # Replace zero frequencies with a small value to count noise and threshold
-        ctrl_freqs = np.where(ctrl_freqs == 0, self.min_frequency, ctrl_freqs)
-        cond_freqs = np.where(cond_freqs == 0, self.min_frequency, cond_freqs)
 
         all_positions = sorted(set(ctrl_merged.index) | set(cond_merged.index))
         PSEUDO_COV = 1.0
@@ -631,7 +626,8 @@ class ModiDeCAnalyzer:
             # A zero control baseline is floored at the minimum meaningful frequency,
             # giving a very high distance rather than dropping the position.
             # Frequency units (0-1), not the *100 percentage used by delta_freq.
-            distance = (cond_avg - ctrl_avg) / (1.25*0.1 * ctrl_avg) # 1.25 is used to convert MAPE to standard deviation, assuming a normal distribution of errors.
+            ctrl_ref = ctrl_avg if ctrl_avg > 0 else self.min_frequency
+            distance = (cond_avg - ctrl_avg) / (1.25*0.1 * ctrl_ref) # 1.25 is used to convert MAPE to standard deviation, assuming a normal distribution of errors.
 
             results.append({
                 "position_0": pos,
