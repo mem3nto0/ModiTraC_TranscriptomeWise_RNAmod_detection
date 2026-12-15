@@ -1,7 +1,7 @@
 """
 Transcript Modification Viewer
 ================================
-Matches the ModiDeC Analysis Pipeline visual style exactly.
+Matches the ModiTraC Analysis Pipeline visual style exactly.
 
 Accepted input formats
 ----------------------
@@ -9,7 +9,7 @@ Accepted input formats
   .npz   keys expected:
            - 'matrix'      : float32 array  [N_transcripts, M_positions, n_mods]
            - 'transcripts' : str array      [N_transcripts]   (transcript IDs)
-         The n_mods axis is labelled by ModiDeC_modification_labels.txt
+         The n_mods axis is labelled by ModiTraC_modification_labels.txt
 
 Dependencies:
     pip install pandas numpy matplotlib PyQt5
@@ -39,7 +39,7 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtCore import Qt
 
 # =====================================================================
-# 1.  COLOUR / STYLE CONSTANTS  (mirror ModiDeC_analyzer_GUI.py)
+# 1.  COLOUR / STYLE CONSTANTS  (mirror ModiTraC_analyzer_GUI.py)
 # =====================================================================
 
 DARK_BG      = "#0a0a1a"
@@ -179,7 +179,7 @@ def parse_fasta(path: str) -> dict:
 
 def parse_labels(path: str) -> dict:
     """
-    Parse ModiDeC_modification_labels.txt.
+    Parse ModiTraC_modification_labels.txt.
 
     The file is TAB-separated. Accepted layouts:
 
@@ -217,7 +217,7 @@ def parse_tsv(path: str) -> dict:
 
     The mod_label column is IGNORED: it stores whatever name was current when the
     prediction ran, which can be stale. Everything is assigned to channel 0 and
-    named from ModiDeC_modification_labels.txt instead.
+    named from ModiTraC_modification_labels.txt instead.
     """
     df = pd.read_csv(path, sep="\t")
     df.columns = [c.strip().lower() for c in df.columns]
@@ -255,7 +255,7 @@ def parse_tsv(path: str) -> dict:
 
 def parse_npz(path: str) -> dict:
     """
-    Load a .npz file produced by ModiDeC.
+    Load a .npz file produced by ModiTraC.
 
     Expected keys
     -------------
@@ -499,7 +499,7 @@ class PlotWindow(QDialog):
 
     def _mod_name(self, mod_idx) -> str:
         # mod_idx is an int channel for both .tsv and .npz; the name always comes
-        # from ModiDeC_modification_labels.txt.
+        # from ModiTraC_modification_labels.txt.
         if isinstance(mod_idx, str):
             return mod_idx                      # defensive, not produced any more
         if self.label_map and mod_idx in self.label_map:
@@ -735,7 +735,7 @@ class LauncherWindow(QMainWindow):
 
         self.step3 = StepRow(
             3,
-            "Load Modification Labels  (ModiDeC_modification_labels.txt)",
+            "Load Modification Labels  (ModiTraC_modification_labels.txt)",
             self._load_labels,
             optional=True,
         )

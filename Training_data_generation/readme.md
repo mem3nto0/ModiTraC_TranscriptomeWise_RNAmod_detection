@@ -1,6 +1,6 @@
-## Training data creation for MoDiDeC2
+## Training data creation for ModiTraC
 
-Inside the folder, there is the file randomer_data_generation.py that was created to generate training data for ModiDeC2.
+Inside the folder, there is the file randomer_data_generation.py that was created to generate training data for ModiTraC.
 
 Compared to the previous version, this file can handle both multiple positions and multiple folders at the same time.
 Inside the file, several comments show what to change to obtain the designed training data. It can handle IVT and modified

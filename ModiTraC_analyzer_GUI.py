@@ -1,5 +1,5 @@
 """
-ModiDeC Methylation Analysis Viewer
+ModiTraC Methylation Analysis Viewer
 =====================================
 Libraries:
   - pandas        : dict of DataFrames, one per chromosome
@@ -7,7 +7,7 @@ Libraries:
   - plotly        : all interactive plots (volcano, gene bar, transcript)
   - PyQt5         : native desktop window + all UI panels
   - PyQtWebEngine : renders Plotly HTML inside Qt
-  - ModiDeCAnalyzer : your analysis class
+  - ModiTraCAnalyzer : your analysis class
 
 Install:
     pip install pandas numpy plotly PyQt5 PyQtWebEngine
@@ -35,7 +35,7 @@ from PyQt5.QtWebEngineWidgets import QWebEngineView
 from PyQt5.QtCore import Qt, QUrl, QByteArray
 from PyQt5.QtSvg import QSvgWidget
 
-from ModiDeC_analyzer import ModiDeCAnalyzer
+from ModiTraC_analyzer import ModiTraCAnalyzer
 
 
 # ══════════════════════════════════════════════════════════════
@@ -75,12 +75,12 @@ CHR_LENGTHS = {
 }
 
 # Module-level data containers — populated by LauncherWindow before MainWindow opens
-modidec_analyzer : ModiDeCAnalyzer = ModiDeCAnalyzer()   # initialised on startup
-modidec_analyzer.data_folder = ""   # set by launcher step 1
-modidec_analyzer.tsv_path    = ""   # set by launcher step 6
-modidec_analyzer.gtf_file    = ""   # set by launcher step 7
-modidec_analyzer._save_folder_path = ""   # set by launcher step 2
-modidec_analyzer.p_var       = "p_val"   # significance variable: "p_val" or "p_adj" (set by launcher, step 8)
+moditrac_analyzer : ModiTraCAnalyzer = ModiTraCAnalyzer()   # initialised on startup
+moditrac_analyzer.data_folder = ""   # set by launcher step 1
+moditrac_analyzer.tsv_path    = ""   # set by launcher step 6
+moditrac_analyzer.gtf_file    = ""   # set by launcher step 7
+moditrac_analyzer._save_folder_path = ""   # set by launcher step 2
+moditrac_analyzer.p_var       = "p_val"   # significance variable: "p_val" or "p_adj" (set by launcher, step 8)
 methylation_data : dict = {}   # dict[chr -> DataFrame] with position, delta_freq, distance, log2FC, p_val, neg_log_p, p_adj, neg_log_p_adj
 gene_data        : dict = {}   # dict[chr -> DataFrame] with gene_name, count
 
@@ -118,11 +118,11 @@ def filter_transcripts_with_data(transcripts: list, data_folder: str) -> list:
 
 def get_relevant_transcripts(chrom: str, gtf_file: str, n_top: int) -> list[str]:
     """
-    Calls modidec_analyzer.get_transcripts_for_genes(chrom, gtf_file, n_top).
-    Returns modidec_analyzer.Relevant_chr_transcripts (may be empty list).
+    Calls moditrac_analyzer.get_transcripts_for_genes(chrom, gtf_file, n_top).
+    Returns moditrac_analyzer.Relevant_chr_transcripts (may be empty list).
     """
-    modidec_analyzer.get_transcripts_for_genes(chrom, gtf_file, n_top)
-    result = modidec_analyzer.Relevant_chr_transcripts
+    moditrac_analyzer.get_transcripts_for_genes(chrom, gtf_file, n_top)
+    result = moditrac_analyzer.Relevant_chr_transcripts
     if result is None or (hasattr(result, '__len__') and len(result) == 0):
         return []
     return list(result)
@@ -216,7 +216,7 @@ def _write_tmp_html(html: str) -> str:
 # ╚═══════════════════════════════════════════════════════════════════════════╝
 def _dump_volcano_points() -> None:
     try:
-        out_dir = getattr(modidec_analyzer, "_save_folder_path", "") or os.getcwd()
+        out_dir = getattr(moditrac_analyzer, "_save_folder_path", "") or os.getcwd()
         frames = []
         for chrom, d in methylation_data.items():
             if d is None or d.empty:
@@ -785,8 +785,8 @@ class TranscriptWindow(QDialog):
         tx_id = item.text()
         self._show_placeholder(f"Loading data for<br><b>{tx_id}</b>…")
         QApplication.processEvents()
-        ctrl_df, cond_df = modidec_analyzer.Build_transcript_data(
-            modidec_analyzer.data_folder, modidec_analyzer.tsv_path, tx_id)
+        ctrl_df, cond_df = moditrac_analyzer.Build_transcript_data(
+            moditrac_analyzer.data_folder, moditrac_analyzer.tsv_path, tx_id)
         if ctrl_df.empty and cond_df.empty:
             self._show_placeholder(
                 f"No data found for transcript<br><b>{tx_id}</b><br>"
@@ -799,9 +799,9 @@ class TranscriptWindow(QDialog):
             f"Running Fisher exact test for<br><b>{tx_id}</b>…"
         )
         QApplication.processEvents()
-        fisher_df = modidec_analyzer.Transcript_fisher_test(
-            modidec_analyzer.data_folder, modidec_analyzer.tsv_path, tx_id,
-            modidec_analyzer.p_var)
+        fisher_df = moditrac_analyzer.Transcript_fisher_test(
+            moditrac_analyzer.data_folder, moditrac_analyzer.tsv_path, tx_id,
+            moditrac_analyzer.p_var)
         # Store for saving
         self._current_tx_id  = tx_id
         self._current_ctrl   = ctrl_df
@@ -819,9 +819,9 @@ class TranscriptWindow(QDialog):
         condition_mod_frequency, delta_frequency  →  <chrom>/<tx>_analysis.tsv"""
         if self._current_tx_id is None:
             return
-        save_folder = modidec_analyzer.data_folder
-        if hasattr(modidec_analyzer, "_save_folder_path") and modidec_analyzer._save_folder_path:
-            save_folder = modidec_analyzer._save_folder_path
+        save_folder = moditrac_analyzer.data_folder
+        if hasattr(moditrac_analyzer, "_save_folder_path") and moditrac_analyzer._save_folder_path:
+            save_folder = moditrac_analyzer._save_folder_path
         out_dir = os.path.join(save_folder, self._chrom)
         os.makedirs(out_dir, exist_ok=True)
         safe_tx = self._current_tx_id.replace("|", "_").replace("/", "_")
@@ -861,9 +861,9 @@ class TranscriptWindow(QDialog):
         n_tx = self.list_widget.count()
         if n_tx == 0:
             return
-        save_folder = modidec_analyzer.data_folder
-        if hasattr(modidec_analyzer, "_save_folder_path") and modidec_analyzer._save_folder_path:
-            save_folder = modidec_analyzer._save_folder_path
+        save_folder = moditrac_analyzer.data_folder
+        if hasattr(moditrac_analyzer, "_save_folder_path") and moditrac_analyzer._save_folder_path:
+            save_folder = moditrac_analyzer._save_folder_path
         out_dir = os.path.join(save_folder, self._chrom)
         os.makedirs(out_dir, exist_ok=True)
 
@@ -875,14 +875,14 @@ class TranscriptWindow(QDialog):
             self.save_all_btn.setText(f"Processing {i + 1}/{n_tx}…")
             QApplication.processEvents()
 
-            ctrl_df, cond_df = modidec_analyzer.Build_transcript_data(
-                modidec_analyzer.data_folder, modidec_analyzer.tsv_path, tx_id)
+            ctrl_df, cond_df = moditrac_analyzer.Build_transcript_data(
+                moditrac_analyzer.data_folder, moditrac_analyzer.tsv_path, tx_id)
             if ctrl_df.empty and cond_df.empty:
                 continue
 
-            fisher_df = modidec_analyzer.Transcript_fisher_test(
-                modidec_analyzer.data_folder, modidec_analyzer.tsv_path, tx_id,
-                modidec_analyzer.p_var)
+            fisher_df = moditrac_analyzer.Transcript_fisher_test(
+                moditrac_analyzer.data_folder, moditrac_analyzer.tsv_path, tx_id,
+                moditrac_analyzer.p_var)
 
             # Merge ctrl and cond
             ctrl = ctrl_df.rename(columns={"average_mod_frequency": "control_mod_frequency"})
@@ -1104,15 +1104,15 @@ class TopGenesPanel(QWidget):
         if self._current_chrom is None:
             return
         # Require data_folder and gtf_file to be loaded (steps 1 and 7)
-        if not modidec_analyzer.data_folder:
+        if not moditrac_analyzer.data_folder:
             from PyQt5.QtWidgets import QMessageBox
             QMessageBox.warning(
                 self, "Missing input",
                 "Please go back to the launcher and complete step 1\n"
-                "(Load Folder — ModiDeC Transcript Analysis)."
+                "(Load Folder — ModiTraC Transcript Analysis)."
             )
             return
-        if not modidec_analyzer.tsv_path:
+        if not moditrac_analyzer.tsv_path:
             from PyQt5.QtWidgets import QMessageBox
             QMessageBox.warning(
                 self, "Missing input",
@@ -1120,7 +1120,7 @@ class TopGenesPanel(QWidget):
                 "(Load TSV File — Control vs Condition)."
             )
             return
-        if not modidec_analyzer.gtf_file:
+        if not moditrac_analyzer.gtf_file:
             from PyQt5.QtWidgets import QMessageBox
             QMessageBox.warning(
                 self, "Missing input",
@@ -1131,11 +1131,11 @@ class TopGenesPanel(QWidget):
         top_n = self.spinbox.value()
         transcripts = get_relevant_transcripts(
             self._current_chrom,
-            modidec_analyzer.gtf_file,
+            moditrac_analyzer.gtf_file,
             top_n,
         )
         # Filter to only transcripts that have actual data in the TSV files
-        transcripts = filter_transcripts_with_data(transcripts, modidec_analyzer.data_folder)
+        transcripts = filter_transcripts_with_data(transcripts, moditrac_analyzer.data_folder)
         win = TranscriptWindow(transcripts, self._current_chrom, parent=self._parent_widget)
         win.exec_()
 
@@ -1409,13 +1409,13 @@ class LauncherWindow(QMainWindow):
 
     Pipeline order:
       ── INITIALIZATION ──────────────────────────────────────────
-      1. Load Folder — ModiDeC Transcript Analysis (data_folder)
+      1. Load Folder — ModiTraC Transcript Analysis (data_folder)
       2. Load Folder — Save Folder (save_folder)
-                        → ModiDeCAnalyzer(data_folder, save_folder) auto-init
-      3. Preprocess ModiDeC Transcript Analysis
+                        → ModiTraCAnalyzer(data_folder, save_folder) auto-init
+      3. Preprocess ModiTraC Transcript Analysis
                         → Preprocess_Data(data_folder)
       ── GENOMIC DATA & COMPARISON ───────────────────────────────
-      4. Load Folder — ModiDeC Genomic
+      4. Load Folder — ModiTraC Genomic
       5. Load TSV File — Control vs Condition
       ── DIFFERENTIAL ANALYSIS ───────────────────────────────────
       6. Start Preprocessing
@@ -1427,7 +1427,7 @@ class LauncherWindow(QMainWindow):
 
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("🧬 ModiDeC Analysis Pipeline")
+        self.setWindowTitle("🧬 ModiTraC Analysis Pipeline")
         self.setMinimumSize(960, 720)
         self.setStyleSheet(f"background: {DARK_BG};")
 
@@ -1447,7 +1447,7 @@ class LauncherWindow(QMainWindow):
         root.setSpacing(0)
 
         # ── Header ─────────────────────────────────────────────
-        title_lbl = QLabel("🧬  ModiDeC Analysis Pipeline")
+        title_lbl = QLabel("🧬  ModiTraC Analysis Pipeline")
         title_lbl.setStyleSheet(
             f"color: {ACCENT}; font-family: monospace; font-size: 22px; font-weight: bold;"
         )
@@ -1469,7 +1469,7 @@ class LauncherWindow(QMainWindow):
         # ── Section: Initialization ────────────────────────────
         root.addWidget(section_lbl("INITIALIZATION"))
 
-        self.step1 = StepRow(1, "📂  Load Folder — ModiDeC Transcript Analysis",
+        self.step1 = StepRow(1, "📂  Load Folder — ModiTraC Transcript Analysis",
                              self._load_data_folder)
         root.addWidget(self.step1)
 
@@ -1488,7 +1488,7 @@ class LauncherWindow(QMainWindow):
         # ── Section: Genomic + Comparison ─────────────────────
         root.addWidget(section_lbl("GENOMIC DATA & COMPARISON"))
 
-        self.step5 = StepRow(5, "📂  Load Folder — ModiDeC Genomic",
+        self.step5 = StepRow(5, "📂  Load Folder — ModiTraC Genomic",
                              self._load_genomic_folder)
         root.addWidget(self.step5)
 
@@ -1561,11 +1561,11 @@ class LauncherWindow(QMainWindow):
     # ── Step handlers ──────────────────────────────────────────
 
     def _load_data_folder(self):
-        path = _folder_dialog("Select ModiDeC Transcript Analysis Folder (data_folder)")
+        path = _folder_dialog("Select ModiTraC Transcript Analysis Folder (data_folder)")
         if not path:
             return
         self._data_folder = path
-        modidec_analyzer.data_folder = path
+        moditrac_analyzer.data_folder = path
         self.step1.set_done(os.path.basename(path) or path)
 
     def _load_save_folder(self):
@@ -1573,7 +1573,7 @@ class LauncherWindow(QMainWindow):
         if not path:
             return
         self._save_folder = path
-        modidec_analyzer._save_folder_path = path
+        moditrac_analyzer._save_folder_path = path
         self.step2.set_done(os.path.basename(path) or path)
 
 
@@ -1598,7 +1598,7 @@ class LauncherWindow(QMainWindow):
         self.step4.set_info("Running Transcript_to_genome_convertion…")
         QApplication.processEvents()
         try:
-            modidec_analyzer.Transcript_to_genome_convertion(
+            moditrac_analyzer.Transcript_to_genome_convertion(
                 self._data_folder,
                 self._save_folder,
                 self._db_file_path,
@@ -1608,7 +1608,7 @@ class LauncherWindow(QMainWindow):
             self.step4.set_error(str(e))
 
     def _load_genomic_folder(self):
-        path = _folder_dialog("Select ModiDeC Genomic Folder")
+        path = _folder_dialog("Select ModiTraC Genomic Folder")
         if not path:
             return
         self._genomic_folder = path
@@ -1620,7 +1620,7 @@ class LauncherWindow(QMainWindow):
         if not path:
             return
         self._tsv_path = path
-        modidec_analyzer.tsv_path = path
+        moditrac_analyzer.tsv_path = path
         self.step6.set_done(os.path.basename(path))
 
     def _load_gtf_file(self):
@@ -1629,7 +1629,7 @@ class LauncherWindow(QMainWindow):
         if not path:
             return
         self._gtf_file_path = path
-        modidec_analyzer.gtf_file = path
+        moditrac_analyzer.gtf_file = path
         self.step7.set_done(os.path.basename(path))
 
     def _run_analysis(self):
@@ -1645,45 +1645,45 @@ class LauncherWindow(QMainWindow):
         global PVAL_MODE
         model = self.model_combo.currentText()
         # Chosen significance variable ("p_val" or "p_adj"), used for all the rest:
-        #   - modidec_analyzer.p_var  → analyzer filtering (Extract_significant_positions,
+        #   - moditrac_analyzer.p_var  → analyzer filtering (Extract_significant_positions,
         #                                Transcript_fisher_test)
         #   - PVAL_MODE               → plots/visualizations (resolve_pval_cols)
         # They must stay in sync, so drive both from the one selection.
         p_var = self.pvar_combo.currentText()
-        modidec_analyzer.p_var = p_var
+        moditrac_analyzer.p_var = p_var
         PVAL_MODE = p_var
         self.step8.set_info("Running Preprocess_Data…")
         QApplication.processEvents()
         try:
-            modidec_analyzer.Preprocess_Data(self._genomic_folder)
+            moditrac_analyzer.Preprocess_Data(self._genomic_folder)
 
             self.step8.set_info(f"Running Diff_modification_analysis ({model})…")
             QApplication.processEvents()
-            modidec_analyzer.Diff_modification_analysis(self._tsv_path, model)
-            # Results stored in modidec_analyzer.chr_diff_mod
+            moditrac_analyzer.Diff_modification_analysis(self._tsv_path, model)
+            # Results stored in moditrac_analyzer.chr_diff_mod
             # dict[chr -> DataFrame] with columns:
             # position, delta_freq, distance, log2FC, statistic, p_val, neg_log_p
             global methylation_data, gene_data
-            methylation_data = modidec_analyzer.chr_diff_mod
+            methylation_data = moditrac_analyzer.chr_diff_mod
 
             self.step8.set_info("Extracting significant positions…")
             QApplication.processEvents()
-            modidec_analyzer.Extract_significant_positions(p_var)
+            moditrac_analyzer.Extract_significant_positions(p_var)
 
             self.step8.set_info("Extracting significant genes…")
             QApplication.processEvents()
-            modidec_analyzer.Extract_significant_genes(self._gtf_file_path)
-            gene_data = modidec_analyzer.relevant_genes
+            moditrac_analyzer.Extract_significant_genes(self._gtf_file_path)
+            gene_data = moditrac_analyzer.relevant_genes
 
             # Save only the significant positions (BED) as single TSV in save_folder.
             # Extract_significant_positions() already filtered these into
-            # modidec_analyzer.chr_diffmod_bed (cols: chrom, start, end, p_value,
+            # moditrac_analyzer.chr_diffmod_bed (cols: chrom, start, end, p_value,
             # delta_frequency). methylation_data keeps the full analysis for the plots.
-            if self._save_folder and modidec_analyzer.chr_diffmod_bed:
+            if self._save_folder and moditrac_analyzer.chr_diffmod_bed:
                 self.step8.set_info("Saving significant positions (BED) to TSV…")
                 QApplication.processEvents()
                 frames = []
-                for chrom, df in modidec_analyzer.chr_diffmod_bed.items():
+                for chrom, df in moditrac_analyzer.chr_diffmod_bed.items():
                     if df is not None and not df.empty:
                         frames.append(df)
                 if frames:
@@ -1707,7 +1707,7 @@ class LauncherWindow(QMainWindow):
 
             self._analysis_ready = True
             self.step8.set_done(
-                f"Done ({model}) — {len(modidec_analyzer.chr_diff_mod)} chromosomes"
+                f"Done ({model}) — {len(moditrac_analyzer.chr_diff_mod)} chromosomes"
             )
             self.explore_btn.setEnabled(True)
         except Exception as e:

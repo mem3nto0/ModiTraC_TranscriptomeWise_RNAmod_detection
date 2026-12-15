@@ -9,7 +9,7 @@ import glob
 """
 ====================================================
 
-This program creates training data for ModiDeC2.
+This program creates training data for ModiTraC.
 This version can handle both randomer data (after betta filtering) and classical data with no randomer regions.
 This version can handle multiple folder at the same time.
 
@@ -55,7 +55,7 @@ values = np.arange(2, len(probe_names) + 2, 1)
 mod_dictionary = {probe_names[i]: values[i] for i in range(len(probe_names))}
 
 # === Segmentation (or chuncks) variables ========
-# these are the same variable used in ModiDeC.
+# these are the same variable used in ModiTraC.
 
 variables_segmentation = (16, # how many variation of the signal per file
                             40, # sequence length to analyze

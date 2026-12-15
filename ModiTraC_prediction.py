@@ -15,13 +15,13 @@ from tqdm import tqdm
 import resource
 
 # =========================
-# ModiDeC 2 Prediction Script using the terminal
+# ModiTraC Prediction Script using the terminal
 # =========================
 
 def main():
 
     # Argument parser for command line inputs
-    parser = argparse.ArgumentParser(description='ModiDeC 2 Prediction Script')
+    parser = argparse.ArgumentParser(description='ModiTraC Prediction Script')
     parser.add_argument('--model_path', type=str, required=True, help='Path to the trained model')
     parser.add_argument('--pod5', type=str, required=True, help='Path to pod5 folder')
     parser.add_argument('--bam_file', type=str, required=True, help='Path of the aligned Bam file')
@@ -49,8 +49,8 @@ def main():
     model_path = args.model_path
     reference_path = args.reference
     kmer_table_path = args.kmer_table
-    tsv_saving_path = args.output_path + "/ModiDeC_analysis.tsv"
-    npz_saving_path = args.output_path + "/ModiDeC_analysis.npz"
+    tsv_saving_path = args.output_path + "/ModiTraC_analysis.tsv"
+    npz_saving_path = args.output_path + "/ModiTraC_analysis.npz"
     prob_cutoff = args.prob_cutoff
     starting_idx = args.start_idx[0]
 
@@ -110,7 +110,7 @@ def main():
             print(f"Deleted existing file: {tsv_saving_path}")
     
 
-    # ==== start the pre-steps before the ModiDeC 2 prediction ====
+    # ==== start the pre-steps before the ModiTraC prediction ====
 
     bam = pysam.AlignmentFile(bam_path, "rb") # read the bam file
 
@@ -151,7 +151,7 @@ def main():
 
         Total_steps = Total_steps + 1
 
-    for i in tqdm(range(starting_idx, Total_steps), desc="ModiDeC analysis", unit="batch"): 
+    for i in tqdm(range(starting_idx, Total_steps), desc="ModiTraC analysis", unit="batch"): 
 
         S_steps = i*Increment
         E_steps = S_steps + Increment
@@ -199,7 +199,7 @@ def main():
     del all_results
     shutil.rmtree(batch_save_dir)
 
-    np.savetxt(args.output_path + "/ModiDeC_modification_labels.txt", labels_plot, delimiter='\t', fmt='%s')
+    np.savetxt(args.output_path + "/ModiTraC_modification_labels.txt", labels_plot, delimiter='\t', fmt='%s')
 
     print("Analysis finished")
 

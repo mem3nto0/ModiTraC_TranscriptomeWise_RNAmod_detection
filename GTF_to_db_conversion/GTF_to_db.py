@@ -1,4 +1,4 @@
-# This is a small scrit to covert GTF To bd file. Uselful for ModiDeC analyzer.
+# This is a small scrit to covert GTF To bd file. Uselful for ModiTraC analyzer.
 
 import gffutils
 

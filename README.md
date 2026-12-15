@@ -1,31 +1,31 @@
 # ModiDeC2_TranscriptomeWise_RNAmod_detection
 
-![ModiDeC2](https://github.com/mem3nto0/ModiDeC2_TranscriptomeWise_RNAmod_detection/blob/main/Figures/Figure1.png)
+![ModiTraC](https://github.com/mem3nto0/ModiDeC2_TranscriptomeWise_RNAmod_detection/blob/main/Figures/Figure1.png)
 
 
-ModiDeC2 is the new version of our software, which has a new architecture that allows the AI model
-to detect RNA modifications in a transcriptome-wise manner. ModiDeC2 can be, in theory, retrained
+ModiTraC is the new version of our software, which has a new architecture that allows the AI model
+to detect RNA modifications in a transcriptome-wise manner. ModiTraC can be, in theory, retrained
 for any type of RNA modification because our pipeline uses oligos having modified and unmodified nucleotides
 surrounded by degenerate (or random) N bases. This allows the neural network to learn RNA modification
 on a large scale of different conditions and k-mer combinations.
 
-In this version, we provide two ModiDeC2 models (see NN_models folder):
+In this version, we provide two ModiTraC models (see NN_models folder):
 
-1) ModiDeC2_m6A (DRACH)
-2) ModiDeC2_m1A
+1) ModiTraC_m6A (DRACH)
+2) ModiTraC_m1A
 
 This new version of the software is divided into three parts:
 
-1) ModiDeC2_prediction.py : it is a prompt command line to let analyze your pod5 + basecaled BAM file with ModiDeC2
-2) ModiDeC2_Visualizer.py : This software is a GUI that lets you screen the ModiDeC2 analysis transcript by transcript.
-3) ModiDeC2_Analyzer.py : This software is a GUI for control VS condition differential RNA modification detection at both the genome and transcriptome levels.
+1) ModiTraC_prediction.py : it is a prompt command line to let analyze your pod5 + basecaled BAM file with ModiTraC
+2) ModiTraC_Visualizer.py : This software is a GUI that lets you screen the ModiTraC analysis transcript by transcript.
+3) ModiTraC_analyzer_GUI.py : This software is a GUI for control VS condition differential RNA modification detection at both the genome and transcriptome levels.
 
 The three codes are explained in more detail below.
 
 ## Requirements and Installation
 
-ModiDeC2 uses simple libraries such as NumPy and TensorFlow. It also uses the pre-compiled library "ont-remora" from ONT.
-Here below is a list of the libraries used for ModiDeC creation:
+ModiTraC uses simple libraries such as NumPy and TensorFlow. It also uses the pre-compiled library "ont-remora" from ONT.
+Here below is a list of the libraries used for ModiTraC creation:
 
      python == 3.10.14
      TensorFlow == 2.15
@@ -38,13 +38,13 @@ We also suggest using the following line of code in the prompt to install C and 
 
      sudo apt install gcc -y
 
-IMPORTANT: ModiDeC2_prediction.py uses Remora, which is a Linux-based library. The other two programs can run on Windows.
+IMPORTANT: ModiTraC_prediction.py uses Remora, which is a Linux-based library. The other two programs can run on Windows.
 
-## ModiDeC2_prediction
+## ModiTraC_prediction
 
-To analyze the data using ModiDeC2, use the following command line:
+To analyze the data using ModiTraC, use the following command line:
 
-     python3 "path/ModiDeC_2_model" \
+     python3 "path/ModiTraC_prediction.py" \
      --pod5 "Pod5_folder_path" \
      --bam_file "Bam_file_path\your_file.bam" \
      --kmer_table "path_kmer_table\kmer_table.txt" \
@@ -52,8 +52,8 @@ To analyze the data using ModiDeC2, use the following command line:
      --output_path "Saving_folder_path"
 
 Important: the reference can be different from the reference used to basecall the data. For example, if you basecalled your data
-with a FASTA file having ref_1 and ref_2, you can create a new FASTA file having only ref_2 and let ModiDeC2 analyze your data.
-ModiDeC2 will automatically analyze the reads aligned only to the ref_2. In this way, the user can decide to analyze a fraction
+with a FASTA file having ref_1 and ref_2, you can create a new FASTA file having only ref_2 and let ModiTraC analyze your data.
+ModiTraC will automatically analyze the reads aligned only to the ref_2. In this way, the user can decide to analyze a fraction
 or the entire batch depending on what he needs.
 
 There are three other flags that can be set:
@@ -68,53 +68,53 @@ In detail, they do the following:
 3) threshold value where single-base predictions (stoichiometry values) are considered noise and are discarded. 4) how many references to analyze together in one time. This
 variable is more linked to prediction speed. All the references inside the FASTA file will be analyzed in any case.
 
---rewrite (default false): This is a variable that rewrites the ModiDeC2 output, deleting previous analyses in the saving folder. You can turn it on by setting the value to True, 
+--rewrite (default false): This is a variable that rewrites the ModiTraC output, deleting previous analyses in the saving folder. You can turn it on by setting the value to True, 
 and the results will be concatenated.
 
---prob_cutoff: threshold value for the ModiDeC2 probability confidence on the single prediction. For m6A we suggest using 0.94, and for m1A 0.75.
+--prob_cutoff: threshold value for the ModiTraC probability confidence on the single prediction. For m6A we suggest using 0.94, and for m1A 0.75.
 
 
-After the analysis, ModiDeC2 will generate a MOdiDeC_analysis.npz file and MOdiDeC_analysis.tsv file inside the saving folder. the .npz file contains the raw output, without
+After the analysis, ModiTraC will generate a ModiTraC_analysis.npz file and ModiTraC_analysis.tsv file inside the saving folder. the .npz file contains the raw output, without
 applying the threshold value (third integer, in the --variable input), while the .tsv file is the output filtered by the threshold. Additionally, inside the saving folder,
 a .txt file is saved. This TXT file records the RNA modification label used for the analysis.
 
-## ModiDeC2_visualizer
+## ModiTraC_visualizer
 
-We created this GUI to explore, in a simple way, the ModiDeC2 analysis. The GUI requires three inputs by clicking the buttons:
+We created this GUI to explore, in a simple way, the ModiTraC analysis. The GUI requires three inputs by clicking the buttons:
 
-1) the ModIDeC2_prediction output. It can be either the .npz or .tsv file.
+1) the ModiTraC_prediction output. It can be either the .npz or .tsv file.
 2) The FASTA file reference.
-3) the ModiDeC_modification_labels.txt generated by ModiDeC2_prediction.
+3) the ModiTraC_modification_labels.txt generated by ModiTraC_prediction.
 
 After loading these three files, click the button "Open Visualization" and a new window will open. In this new window, it is possible to select one reference in the FASTA
-file, which will automatically plot the ModiDeC2 prediction on the sequence.
+file, which will automatically plot the ModiTraC prediction on the sequence.
 
-![ModiDeC2](https://github.com/mem3nto0/ModiDeC2_TranscriptomeWise_RNAmod_detection/blob/main/Figures/Figure2.png)
+![ModiTraC](https://github.com/mem3nto0/ModiDeC2_TranscriptomeWise_RNAmod_detection/blob/main/Figures/Figure2.png)
 
-## ModiDeC2_analyzer
+## ModiTraC_analyzer
 
-ModiDeC2 analyzer was created to analyze control VS condition situation to screen statistical relevant modified positions
-over a large set di sites detected. This software uses the output from ModiDeC2 (the TSV File, similar to a .bed file) and
+ModiTraC analyzer was created to analyze control VS condition situation to screen statistical relevant modified positions
+over a large set di sites detected. This software uses the output from ModiTraC (the TSV File, similar to a .bed file) and
 analyze your data in both genome and transcriptome positions. To run the full pipeline, both 
 
-![ModiDeC2](https://github.com/mem3nto0/ModiDeC2_TranscriptomeWise_RNAmod_detection/blob/main/Figures/Figure3.png)
+![ModiTraC](https://github.com/mem3nto0/ModiDeC2_TranscriptomeWise_RNAmod_detection/blob/main/Figures/Figure3.png)
 
-To run the full pipeline, both genome and transcriptome alignment are necessary. Because ModiDeC2 output is only transcriptome analysis,
-we create a convertion tool that project ModiDeC2 analysis on genome coordinate. You can do it running the initial four point from the main
-ModiDeC2 window. to run it, you need a .bd file. You can generate it form a GTF file using a general convertion code (our is in the GTF_to_db_conversion).
+To run the full pipeline, both genome and transcriptome alignment are necessary. Because ModiTraC output is only transcriptome analysis,
+we create a convertion tool that project ModiTraC analysis on genome coordinate. You can do it running the initial four point from the main
+ModiTraC window. to run it, you need a .bd file. You can generate it form a GTF file using a general convertion code (our is in the GTF_to_db_conversion).
 
 One important things, The folder that you want to convert has to contain all the control and condition .tsv file.
 
 After clicking the button "Transcript to genome conversion", the software start to convert all the .tsv file inside your folder and generates a new folder
-called "ModiDeC_genome_conversion" inside the saving folder.
+called "ModiTraC_genome_conversion" inside the saving folder.
 
 IMPORTANT: if you already craeted your conversion folder, you don't have to run the conversion button again.
 
-After it, we can start our statistical analysis usind ModiDeC2 analyzer. we need two files here:
+After it, we can start our statistical analysis usind ModiTraC analyzer. we need two files here:
 
 1) a GTF file for genome identification of the RNA modification sites.
-2) a control_vs_condition.tsv file. This files has to contain a list of all the files names inside your "ModiDeC_genome_conversion" folder in the first column.
-The second column has to contain or 0 or 1 values, where 0 is for control, and 1 for condition. See example inside the "ModiDeC_analyzer_tutorial_data" folder.
+2) a control_vs_condition.tsv file. This files has to contain a list of all the files names inside your "ModiTraC_genome_conversion" folder in the first column.
+The second column has to contain or 0 or 1 values, where 0 is for control, and 1 for condition. See example inside the "ModiTraC_analyzer_tutorial_data" folder.
 
 Having these two files, you can select your statistical analysis within three choices (ttest, fisher, logistic) and if you want to analyze the p-value or
 the p-value adjusted. click start preprocessing and the software start the analysis. 
@@ -140,7 +140,7 @@ The transcript analysis window allows now to see the the statistical analysis on
 transcrit by transcript (button: Save transcript data), or in total (button: Save all transcripts). By clicking one of the button, a new folder is created
 inside the saving folder with the chromosome name. The transcript analysis is saved inside this folder.
 
-SUGGESTION: we created a fake tutorial dataset to let the user get confident with the software (see ModiDeC2_analyzer_tutorial_data).
+SUGGESTION: we created a fake tutorial dataset to let the user get confident with the software (see ModiTraC_analyzer_tutorial_data).
 
 ## Collaboration
 

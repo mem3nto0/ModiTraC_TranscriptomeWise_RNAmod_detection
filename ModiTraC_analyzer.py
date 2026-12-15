@@ -15,7 +15,7 @@ import statsmodels.api as sm
 import bioframe as bf
 
 """
-Variables that can be extracted after ModiDeC analysis:
+Variables that can be extracted after ModiTraC analysis:
 
     - chr_names = list of all the chomosome names
 
@@ -24,12 +24,12 @@ Variables that can be extracted after ModiDeC analysis:
                 contains all the siginificant detected RNA modification 
                 positions for each sample.
                          
-ModiDeCAnalyzer was created to do meta-data analysis after ModiDeC analyzes a sample.
+ModiTraCAnalyzer was created to do meta-data analysis after ModiTraC analyzes a sample.
 With this software, it is possible to maybe point position or regions where the modifications
 have biological meaning.                            
 """
 
-class ModiDeCAnalyzer:
+class ModiTraCAnalyzer:
 
     def __init__(self):
 
@@ -56,7 +56,7 @@ class ModiDeCAnalyzer:
 
         db = gffutils.FeatureDB(df_file) # load annotation to link transcripts to genome.
 
-        Directory_data_name = "ModiDeC_genome_conversion"
+        Directory_data_name = "ModiTraC_genome_conversion"
         Directory_path = os.path.join(save_folder, Directory_data_name) 
         os.makedirs(Directory_path , exist_ok=True)
 
