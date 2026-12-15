@@ -44,7 +44,7 @@ class ModiTraCAnalyzer:
         self.distance_threshold = 2.0
         # floor for a zero control baseline (mod_frequency lives in [0, 1]),
         # so 0 -> something yields a very high distance instead of dividing by zero
-        self.min_ctrl_frequency = 0.01
+        self.min_frequency = 0.01
 
     # ==============================
     # Convert the transcrit analysis to genome analysis
@@ -227,6 +227,7 @@ class ModiTraCAnalyzer:
             cond_freq_mat = np.array([[t[0] for t in row] for row in df_chr_cond.to_numpy()], dtype=float)
             cond_cov_mat = np.array([[t[1] for t in row] for row in df_chr_cond.to_numpy()], dtype=float)
 
+
             # === calculate additional meta-data for statistical analysis ===
 
             ctrl_mean = ctrl_freq_mat.mean(axis=1)
@@ -234,7 +235,7 @@ class ModiTraCAnalyzer:
             delta     = (cond_mean - ctrl_mean) * 100           # matches your original *100 in delta_freq
             
             # meaningful frequency so the position keeps a very high distance.
-            ctrl_mean_safe = np.where(ctrl_mean == 0, self.min_ctrl_frequency, ctrl_mean)
+            ctrl_mean_safe = np.where(ctrl_mean == 0, self.min_frequency, ctrl_mean)
             distance = (cond_mean - ctrl_mean) / (1.25* abs_error * ctrl_mean_safe) # 1.25 is used to convert MAPE to standard deviation, assuming a normal distribution of errors.
 
             pseudocount = 1e-6
@@ -584,6 +585,7 @@ class ModiTraCAnalyzer:
         ctrl_cov_merged = pd.concat(ctrl_cov_frames, axis=1)
         cond_cov_merged = pd.concat(cond_cov_frames, axis=1)
 
+
         all_positions = sorted(set(ctrl_merged.index) | set(cond_merged.index))
         PSEUDO_COV = 1.0
 
@@ -624,7 +626,7 @@ class ModiTraCAnalyzer:
             # A zero control baseline is floored at the minimum meaningful frequency,
             # giving a very high distance rather than dropping the position.
             # Frequency units (0-1), not the *100 percentage used by delta_freq.
-            ctrl_ref = ctrl_avg if ctrl_avg > 0 else self.min_ctrl_frequency
+            ctrl_ref = ctrl_avg if ctrl_avg > 0 else self.min_frequency
             distance = (cond_avg - ctrl_avg) / (1.25*0.1 * ctrl_ref) # 1.25 is used to convert MAPE to standard deviation, assuming a normal distribution of errors.
 
             results.append({
