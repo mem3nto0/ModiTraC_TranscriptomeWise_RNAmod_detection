@@ -1,4 +1,4 @@
-# ModiDeC2_TranscriptomeWise_RNAmod_detection
+# ModiTraC_TranscriptomeWise_RNAmod_detection
 
 ![ModiTraC](https://github.com/mem3nto0/ModiDeC2_TranscriptomeWise_RNAmod_detection/blob/main/Figures/Figure1.png)
 
