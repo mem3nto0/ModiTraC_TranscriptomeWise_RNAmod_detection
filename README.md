@@ -22,6 +22,9 @@ This new version of the software is divided into three parts:
 
 The three codes are explained in more detail below.
 
+PRE-TRAINED models are stored in Zenodo:
+https://doi.org/10.5281/zenodo.25244920
+
 ## Requirements and Installation
 
 ModiTraC uses simple libraries such as NumPy and TensorFlow. It also uses the pre-compiled library "ont-remora" from ONT.
